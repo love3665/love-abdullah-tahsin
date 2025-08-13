@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A + Letter Loader</title>
+<style>
+  :root{
+    --bg:#0f1724;--card:#0b1220;--accent:#60a5fa;--muted:#9aa3b2;--glass:rgba(255,255,255,0.03)
+  }
+  *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#07101a 0%, #0b1220 100%);color:#e6eef8}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:520px;background:var(--card);border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);text-align:center;}
+  h1{margin:0 0 8px;font-size:20px;color:var(--accent)}
+  p{margin:0 0 18px;color:var(--muted)}
+  .display{font-size:64px;font-weight:700;letter-spacing:6px;min-height:80px;padding:18px;border-radius:12px;background:linear-gradient(90deg,#e6f0ff22,#ffffff11);text-align:center;animation: rgbShift 3s linear infinite;}
+  @keyframes rgbShift {
+    0% { color: rgb(255,0,0);}
+    16% { color: rgb(255,127,0);}
+    33% { color: rgb(255,255,0);}
+    50% { color: rgb(0,255,0);}
+    66% { color: rgb(0,0,255);}
+    83% { color: rgb(75,0,130);}
+    100% { color: rgb(148,0,211);}
+  }
+  .controls{display:flex;gap:12px;margin-top:18px;align-items:center;justify-content:center;}
+  input[type="text"]{flex:1;padding:14px;border-radius:10px;border:1px solid #16202a;background:var(--glass);color:inherit;font-size:18px;outline:none;text-align:center}
+  input[type="text"]::placeholder{color:var(--muted)}
+  button{padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#07101a;font-weight:600;cursor:pointer}
+  .muted{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Page 1 -->
+  <div class="card" id="page1">
+    <h1>A + ?</h1>
+    <p>নীচের ঘরে একটি অক্ষর লিখে "Next" চাপো।</p>
+    <div class="display" id="display">A + ?</div>
+    <div class="controls">
+      <input id="charInput" type="text" maxlength="1" placeholder="একটি অক্ষর টাইপ করো" />
+      <button id="nextBtn" type="button">Next</button>
+    </div>
+    <div class="muted">শুধুমাত্র ১টি ইংরেজি অক্ষর ইনপুট দাও।</div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="card" id="page2" style="display:none;">
+    <h1>TAHSIN I LOVE YOU</h1>
+    <p style="font-size:14px;color:var(--muted)">Will you marry me?</p>
+    <div class="controls">
+      <input id="answerInput" type="text" placeholder="উত্তর লিখো (yes/no)" />
+      <button id="submitBtn" type="button">Next</button>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="card" id="page3" style="display:none;">
+    <h1 id="finalMsg"></h1>
+  </div>
+</div>
+
+<script>
+const input = document.getElementById('charInput');
+const display = document.getElementById('display');
+const nextBtn = document.getElementById('nextBtn');
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+const answerInput = document.getElementById('answerInput');
+const submitBtn = document.getElementById('submitBtn');
+const page3 = document.getElementById('page3');
+const finalMsg = document.getElementById('finalMsg');
+
+// Page 1 logic
+nextBtn.addEventListener('click', () => {
+  const char = input.value.trim();
+  if(!char || !/^[a-zA-Z]$/.test(char)){
+    alert('দয়া করে একটি ইংরেজি অক্ষর লিখুন!');
+    return;
+  }
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let index = 0;
+  display.textContent = "A + " + letters[index];
+
+  const interval = setInterval(()=>{
+    index++;
+    if(index<letters.length){
+      display.textContent = "A + " + letters[index];
+    }else{
+      clearInterval(interval);
+      display.textContent = "A + " + char.toUpperCase();
+      setTimeout(()=>{
+        page1.style.display = 'none';
+        page2.style.display = 'block';
+      }, 500);
+    }
+  },100);
+});
+
+// Page 2 logic
+submitBtn.addEventListener('click', () => {
+  const answer = answerInput.value.trim().toLowerCase();
+  if(!answer){
+    alert('উত্তর লিখো!');
+    return;
+  }
+  page2.style.display = 'none';
+  page3.style.display = 'block';
+
+  if(answer === 'yes'){
+    finalMsg.textContent = "কবুল কবুল কবুল 🎉💖";
+  } else {
+    finalMsg.textContent = "ভাগ ব্রেকাপ 💔";
+  }
+});
+</script>
+</body>
+</html>
